@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* FELLOW STREETWEAR — Galaxy Blue + Black + White Theme */
+  --color-space-black: #03040A;
+  --color-midnight-black: #05070B;
+  --color-midnight-navy: #080D1C;
+  --color-dark-navy: #0B1220;
+  --color-charcoal: #111827;
+  --color-galaxy-blue: #123B8C;
+  --color-electric-blue: #1677FF;
+  --color-bright-blue: #246BFF;
+  --color-ice-blue: #8EC5FF;
+  --color-light-blue: #75B7FF;
+  --color-silver-white: #E8EDF7;
+  --color-off-white: #F5F7FA;
+  --color-soft-grey: #AAB4C3;
+
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #03040A;
+    color: #E8EDF7;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #03040A;
+    color: #E8EDF7;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #05070B;
+}
+::-webkit-scrollbar-thumb {
+  background: #1B253A;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #246BFF;
+}
+
+/* Smooth compositor-only animations */
+@keyframes fellowFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fellowLogoReveal {
+  from {
+    opacity: 0;
+    letter-spacing: 0.42em;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.22em;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fellowScrollPulse {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 0.95;
+  }
+}
+
+@keyframes fellowKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fellowShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-fellow-up {
+  animation: fellowFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fellow-logo {
+  animation: fellowLogoReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-scroll-hint {
+  animation: fellowScrollPulse 2.4s ease-in-out infinite;
+}
+
+.animate-ken-burns {
+  animation: fellowKenBurns 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-fellow-shimmer {
+  background: linear-gradient(90deg, #080d1c 25%, #12213f 50%, #080d1c 75%);
+  background-size: 200% 100%;
+  animation: fellowShimmer 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fellow-up,
+  .animate-fellow-logo,
+  .animate-scroll-hint,
+  .animate-ken-burns,
+  .animate-fellow-shimmer {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,19 @@
+# Cloudflare Pages / Workers + D1 + R2 Migration Reference
+# Copy and fill in your Cloudflare account IDs when deploying outside AI Studio.
+
+name = "fellow-streetwear-api"
+compatibility_date = "2025-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fellow-streetwear"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "fellow-streetwear-media"
+
+[vars]
+WHATSAPP_NUMBER = "+94704104377"
+DEFAULT_CURRENCY = "LKR"
